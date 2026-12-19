@@ -79,7 +79,7 @@ export function Projects() {
                   )}
                   {p.demo && (
                     <IndieButton href={p.demo} target="_blank" rel="noopener noreferrer" size="sm">
-                      <PixelIcon name="external" className="size-4" />
+                      <PixelIcon name="arrow" className="size-4" />
                       Live site
                     </IndieButton>
                   )}
