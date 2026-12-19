@@ -1,33 +1,47 @@
 import { PixelWindow } from "@/components/pixel-window"
 import { SectionHeading } from "@/components/section-heading"
 
-// Dates and roles are only shown where they are known. Add `date` / `role` to any entry to display them.
+// Dates and roles come from the resume (newest first).
 const entries: { file: string; title: string; kind: string; date?: string; role?: string; blurb: string }[] = [
   {
     file: "dubhacks-2026",
     title: "GuardianCare",
     kind: "DubHacks hackathon",
-    date: "2026",
+    date: "Oct 2026",
     role: "Mobile app and ESP32 firmware",
     blurb: "A smart wristband and nurse app that streams vitals and raises alerts in real time.",
-  },
-  {
-    file: "beaverhacks",
-    title: "TrialMatch AI",
-    kind: "BeaverHacks hackathon",
-    blurb: "Matches patients to relevant clinical trials from their medical history. Built in 24 hours.",
   },
   {
     file: "quackhacks",
     title: "AgentOffice",
     kind: "QuackHacks hackathon",
+    date: "May 2026",
+    role: "Led development",
     blurb: "A multi-agent workspace where AI agents run in sequence, each building on the last.",
+  },
+  {
+    file: "beaverhacks",
+    title: "TrialMatch AI",
+    kind: "BeaverHacks hackathon",
+    date: "May 2026",
+    role: "Led frontend development",
+    blurb: "Matches patients to relevant clinical trials from their medical history. Built in 24 hours.",
   },
   {
     file: "clipfast.ai",
     title: "ClipFast.ai",
     kind: "Product",
+    date: "Aug 2024 - Feb 2025",
+    role: "Software developer and founder",
     blurb: "An AI platform for scripting, editing and exporting short-form video without editing experience.",
+  },
+  {
+    file: "icredible",
+    title: "iCredible Technology",
+    kind: "Internship",
+    date: "Jun 2024 - Aug 2024",
+    role: "Software engineer intern",
+    blurb: "Worked on blockchain infrastructure for secure digital asset transactions with TypeScript, Node.js, Ethereum and Solidity.",
   },
 ]
 
