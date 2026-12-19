@@ -92,7 +92,7 @@ export function Contact() {
                   id="message"
                   name="message"
                   rows={5}
-                  className={fieldClass}
+                  className={`min-h-32 ${fieldClass}`}
                   value={formData.message}
                   onChange={handleChange}
                   required
