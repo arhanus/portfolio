@@ -16,7 +16,7 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden px-4 pb-28 pt-16 md:pt-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div className="text-center lg:text-left">
-          <h1 className="hero-shadow mb-8 text-5xl font-bold leading-[1.1] text-signal md:text-7xl">
+          <h1 className="hero-shadow mb-8 text-[2rem] font-bold leading-[1.15] text-signal min-[400px]:text-4xl sm:text-5xl md:text-7xl">
             <span className="sr-only">{LINES.join(" ")}</span>
             {LINES.map((line, i) => (
               <span key={line} className="block" aria-hidden="true">
@@ -60,7 +60,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <PixelWindow title="status.txt" active className="mx-auto w-full max-w-sm">
+        <PixelWindow title="status.txt" active className="mx-auto h-auto w-full max-w-sm">
           <dl className="space-y-3 text-base">
             <div className="flex items-center gap-2">
               <span className="size-3 bg-teal" aria-hidden="true" />
