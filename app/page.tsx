@@ -3,19 +3,15 @@ import { About } from "@/components/about"
 import { Projects } from "@/components/projects"
 import { Skills } from "@/components/skills"
 import { Contact } from "@/components/contact"
-import { FloatingParticles } from "@/components/floating-particles"
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative">
-      <FloatingParticles />
-      <div className="relative z-50">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Contact />
-      </div>
+    <main id="main" className="min-h-screen">
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Contact />
     </main>
   )
 }
