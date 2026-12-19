@@ -50,7 +50,7 @@ export function Projects() {
 
         <div className="grid items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
-            <PixelWindow key={p.title} title={p.file} as="article" bodyClassName="flex flex-col p-0">
+            <PixelWindow key={p.title} title={p.file} as="article" bodyClassName="flex flex-col p-0 md:p-0">
               <img
                 src={p.image}
                 alt={p.alt}

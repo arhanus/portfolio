@@ -58,7 +58,7 @@ function Link({ label }: { label: string }) {
 /** Pixel flow diagram: hardware at the top, software below. */
 function Diagram() {
   return (
-    <figure className="m-0">
+    <figure className="m-0 w-full">
       <div className="border-2 border-ink bg-secondary/60 p-4">
         <p className="mb-2 font-pixel text-sm font-semibold text-teal">Hardware</p>
         <Node icon="chip" title="Wristband" sub="ESP32-S3 + sensors, no screen" hardware />
@@ -81,7 +81,7 @@ function Diagram() {
 
 export function FeaturedProject() {
   return (
-    <PixelWindow title="guardiancare.exe" active as="article" className="mb-8 h-auto" bodyClassName="p-0">
+    <PixelWindow title="guardiancare.exe" active as="article" className="mb-8 h-auto" bodyClassName="p-0 md:p-0">
       <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
         <div className="space-y-5 p-6 md:p-8">
           <div>
@@ -140,7 +140,7 @@ export function FeaturedProject() {
           </IndieButton>
         </div>
 
-        <div className="border-t-2 border-ink bg-paper p-6 md:p-8 lg:border-l-2 lg:border-t-0">
+        <div className="flex items-center border-t-2 border-ink bg-paper p-6 md:p-8 lg:border-l-2 lg:border-t-0">
           <Diagram />
         </div>
       </div>
