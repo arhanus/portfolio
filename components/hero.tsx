@@ -5,7 +5,6 @@ import { PixelWindow } from "@/components/pixel-window"
 const SOCIALS: { icon: PixelIconName; href: string; label: string }[] = [
   { icon: "github", href: "https://github.com/arhanus", label: "GitHub" },
   { icon: "linkedin", href: "https://www.linkedin.com/in/arhan-us-48539a249/", label: "LinkedIn" },
-  { icon: "x", href: "https://x.com/arhanus", label: "X (Twitter)" },
   { icon: "mail", href: "mailto:usa@oregonstate.edu", label: "Email" },
 ]
 
