@@ -1,37 +1,36 @@
 import { cn } from "@/lib/utils"
-import { type ButtonHTMLAttributes, forwardRef } from "react"
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react"
 
-interface IndieButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+type Common = {
   variant?: "primary" | "secondary"
   size?: "sm" | "md" | "lg"
 }
+type ButtonProps = Common & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined }
+type LinkProps = Common & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
 
-const IndieButton = forwardRef<HTMLButtonElement, IndieButtonProps>(
-  ({ className, variant = "primary", size = "md", children, ...props }, ref) => {
-    const baseStyles =
-      "font-bold border-[1px] rounded-xl transition-all duration-200  hover:cursor-pointer active:translate-y-[2px]"
+const base =
+  "inline-flex items-center justify-center gap-2 font-pixel font-semibold border-2 border-ink " +
+  "shadow-[4px_4px_0_0_var(--ink)] transition-[transform,box-shadow] duration-100 ease-[steps(2)] " +
+  "hover:-translate-y-0.5 hover:shadow-[4px_6px_0_0_var(--ink)] " +
+  "active:translate-x-1 active:translate-y-1 active:shadow-[0_0_0_0_var(--ink)] " +
+  "disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
 
-    const variantStyles = {
-      primary:
-        "bg-primary text-orange-900 border-orange-800 shadow-[0px_5px_0px_0px_rgba(146,64,14,1)] hover:shadow-[0px_7px_0px_0px_rgba(146,64,14,1)] hover:-translate-y-[2px] active:shadow-[0px_2px_0px_0px_rgba(146,64,14,1)]",
-      secondary:
-        "bg-[#F5F5DC] text-[#6B4423] border-[#D2B48C] shadow-[0px_5px_0px_0px_rgba(210,180,140,1)] hover:shadow-[0px_7px_0px_0px_rgba(210,180,140,1)] hover:-translate-y-[2px] active:shadow-[0px_2px_0px_0px_rgba(210,180,140,1)]",
-    }
+const variants = {
+  primary: "bg-signal text-ink",
+  secondary: "bg-window text-ink",
+}
+const sizes = {
+  sm: "px-3 py-1.5 text-sm",
+  md: "px-5 py-2.5 text-base",
+  lg: "px-6 py-3 text-lg",
+}
 
-    const sizeStyles = {
-      sm: "px-4 py-2 text-sm",
-      md: "px-6 py-3 text-base",
-      lg: "px-8 py-4 text-lg",
-    }
-
-    return (
-      <button ref={ref} className={cn(baseStyles, variantStyles[variant], sizeStyles[size], className)} {...props}>
-        {children}
-      </button>
-    )
-  },
-)
-
-IndieButton.displayName = "IndieButton"
-
-export { IndieButton }
+/** Pixel-style button. Pass `href` to render a real link with the same look. */
+export function IndieButton(props: ButtonProps | LinkProps) {
+  const { variant = "primary", size = "md", className, ...rest } = props
+  const cls = cn(base, variants[variant], sizes[size], className)
+  if ("href" in rest && rest.href !== undefined) {
+    return <a className={cls} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)} />
+  }
+  return <button className={cls} {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)} />
+}
