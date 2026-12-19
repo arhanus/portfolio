@@ -129,15 +129,25 @@ export function FeaturedProject() {
             My part: the mobile app and the ESP32 firmware. Teammate Aman built the backend.
           </p>
 
-          <IndieButton
-            href="https://github.com/arhanus/GuardianCare-DubHacks"
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="secondary"
-          >
-            <PixelIcon name="github" className="size-5" />
-            View on GitHub
-          </IndieButton>
+          <div className="flex flex-wrap gap-3">
+            <IndieButton
+              href="https://www.youtube.com/watch?v=WZXLmOz8lrQ"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <PixelIcon name="arrow" className="size-5" />
+              View demo
+            </IndieButton>
+            <IndieButton
+              href="https://github.com/arhanus/GuardianCare-DubHacks"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="secondary"
+            >
+              <PixelIcon name="github" className="size-5" />
+              View on GitHub
+            </IndieButton>
+          </div>
         </div>
 
         <div className="flex items-center border-t-2 border-ink bg-paper p-6 md:p-8 lg:border-l-2 lg:border-t-0">
